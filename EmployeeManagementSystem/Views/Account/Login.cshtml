@@ -1,0 +1,306 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI',sans-serif;
+            }
+
+            body {
+                width: 100%;
+                min-height: 100vh;
+                overflow: auto;
+                background: #f4f4f4;
+            }
+
+            .main-container {
+                width: 100%;
+                min-height: 100vh;
+                display: flex;
+            }
+
+            /* LEFT SIDE */
+
+            .left-side {
+                width: 50%;
+                background: linear-gradient(135deg,#667eea,#764ba2);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 40px;
+            }
+
+            .left-content {
+                width: 100%;
+                max-width: 450px;
+            }
+
+                .left-content h1 {
+                    font-size: 42px;
+                    line-height: 1.15;
+                    color: white;
+                    font-weight: 800;
+                    margin-bottom: 25px;
+                }
+
+                .left-content p {
+                    font-size: 16px;
+                    line-height: 1.7;
+                    color: white;
+                    margin-bottom: 25px;
+                }
+
+                .left-content img {
+                    width: 100%;
+                    max-width: 280px;
+                    display: block;
+                    margin: auto;
+                    object-fit: contain;
+                }
+
+            /* RIGHT SIDE */
+
+            .right-side {
+                width: 50%;
+                background: #f4f4f4;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 40px;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 460px;
+                background: white;
+                border-radius: 20px;
+                padding: 32px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            }
+
+                .login-card h2 {
+                    font-size: 36px;
+                    font-weight: 800;
+                    color: #111;
+                    margin-bottom: 10px;
+                }
+
+            .subtitle {
+                font-size: 16px;
+                color: #777;
+                margin-bottom: 30px;
+            }
+
+            .input-group {
+                margin-bottom: 22px;
+            }
+
+                .input-group label {
+                    display: block;
+                    font-size: 16px;
+                    margin-bottom: 8px;
+                    color: #222;
+                }
+
+                .input-group input {
+                    width: 100%;
+                    padding: 14px;
+                    border: 1px solid #ddd;
+                    border-radius: 12px;
+                    outline: none;
+                    font-size: 16px;
+                }
+
+            .extra-options {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 25px;
+                font-size: 14px;
+            }
+
+                .extra-options a {
+                    text-decoration: none;
+                    color: #667eea;
+                }
+
+            .login-btn {
+                width: 100%;
+                padding: 16px;
+                border: none;
+                border-radius: 12px;
+                background: #667eea;
+                color: white;
+                font-size: 20px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .register-text {
+                margin-top: 22px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+                .register-text a {
+                    color: #667eea;
+                    text-decoration: none;
+                    font-weight: 600;
+                }
+
+            /* MOBILE */
+
+            @@media (max-width: 900px) {
+
+                .main-container {
+                    flex-direction: column;
+                }
+
+                .left-side,
+                .right-side {
+                    width: 100%;
+                }
+
+                .left-content {
+                    text-align: center;
+                }
+
+                    .left-content h1 {
+                        font-size: 34px;
+                    }
+
+                    .left-content img {
+                        max-width: 220px;
+                    }
+
+                .login-card h2 {
+                    font-size: 30px;
+                }
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-side">
+
+            <div class="left-content">
+
+                <h1>
+                    Employee<br>
+                    Management<br>
+                    System
+                </h1>
+
+                <p>
+                    Manage your employees, projects, attendance and workflow in one place.
+                </p>
+
+                <img src="~/images/Login-amico.png" alt="Login Image">
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-side">
+
+            <div class="login-card">
+
+                <h2>
+                    Welcome Back! 👋
+                </h2>
+
+                <p class="subtitle">
+                    Login to your account
+                </p>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div style="color:red; margin-bottom:15px;">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <form method="post">
+
+                    <div class="input-group">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+                    <div class="extra-options">
+
+                        <label>
+                            <input type="checkbox">
+                            Remember me
+                        </label>
+
+                        <a href="/Account/ForgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="register-text">
+
+                    Don't have an account?
+
+                    <a href="/Account/Register">
+                        Create one
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

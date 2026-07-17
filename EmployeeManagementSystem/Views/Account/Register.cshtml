@@ -1,0 +1,306 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <style>
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI',sans-serif;
+            }
+
+            body {
+                width: 100%;
+                min-height: 100vh;
+                overflow: auto;
+                background: #f4f4f4;
+            }
+
+            .main-container {
+                width: 100%;
+                min-height: 100vh;
+                display: flex;
+            }
+
+            /* LEFT SIDE */
+
+            .left-side {
+                width: 50%;
+                background: white;
+                color: #222;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 40px;
+            }
+
+            .left-content {
+                width: 100%;
+                max-width: 500px;
+                text-align: center;
+            }
+
+                .left-content h1 {
+                    font-size: 52px;
+                    line-height: 1.1;
+                    margin-bottom: 25px;
+                    font-weight: 800;
+                    color: #667eea;
+                }
+
+                .left-content p {
+                    font-size: 18px;
+                    line-height: 1.7;
+                    margin-bottom: 25px;
+                    color: #555;
+                }
+
+                .left-content img {
+                    width: 100%;
+                    max-width: 360px;
+                    display: block;
+                    margin: auto;
+                    object-fit: contain;
+                }
+
+            /* RIGHT SIDE */
+
+            .right-side {
+                width: 50%;
+                background: #f4f4f4;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 40px;
+            }
+
+            .register-box {
+                width: 100%;
+                max-width: 460px;
+                background: white;
+                border-radius: 20px;
+                padding: 35px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            }
+
+                .register-box h2 {
+                    font-size: 36px;
+                    margin-bottom: 10px;
+                    font-weight: 800;
+                    color: #111;
+                }
+
+            .subtitle {
+                color: #777;
+                margin-bottom: 30px;
+                font-size: 16px;
+            }
+
+            .input-group {
+                margin-bottom: 20px;
+            }
+
+                .input-group label {
+                    display: block;
+                    margin-bottom: 8px;
+                    font-size: 16px;
+                    color: #222;
+                }
+
+                .input-group input {
+                    width: 100%;
+                    padding: 14px;
+                    border: 1px solid #ddd;
+                    border-radius: 12px;
+                    font-size: 16px;
+                    outline: none;
+                }
+
+                    .input-group input:focus {
+                        border-color: #667eea;
+                    }
+
+            .register-btn {
+                width: 100%;
+                padding: 16px;
+                border: none;
+                border-radius: 12px;
+                background: #667eea;
+                color: white;
+                font-size: 20px;
+                font-weight: 700;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+
+            .login-text {
+                margin-top: 22px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+                .login-text a {
+                    color: #667eea;
+                    text-decoration: none;
+                    font-weight: 600;
+                }
+
+            /* MOBILE */
+
+            @@media (max-width: 900px) {
+
+                .main-container {
+                    flex-direction: column;
+                }
+
+                .left-side,
+                .right-side {
+                    width: 100%;
+                }
+
+                .left-side {
+                    padding: 30px;
+                }
+
+                .left-content h1 {
+                    font-size: 38px;
+                }
+
+                .left-content img {
+                    max-width: 250px;
+                }
+
+                .register-box {
+                    max-width: 420px;
+                }
+
+                    .register-box h2 {
+                        font-size: 30px;
+                    }
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-side">
+
+            <div class="left-content">
+
+                <h1>
+                    Create Your
+                    <br>
+                    Account
+                </h1>
+
+                <p>
+                    Register securely and manage your employees, attendance and workflow easily.
+                </p>
+
+                <img src="~/images/Secure Server-amico.png"
+                     alt="Register Image">
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-side">
+
+            <div class="register-box">
+
+                <h2>Create Account ✨</h2>
+
+                <p class="subtitle">
+                    Register your new account
+                </p>
+
+                <form method="post">
+
+                    <div class="input-group">
+
+                        <label>Full Name</label>
+
+                        <input type="text"
+                               name="fullname"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <input type="password"
+                               name="confirmPassword"
+                               placeholder="Confirm password"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="register-btn">
+
+                        Register
+
+                    </button>
+
+                </form>
+
+                <div class="login-text">
+
+                    Already have an account?
+
+                    <a href="/Account/Login">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

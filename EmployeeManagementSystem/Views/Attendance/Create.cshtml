@@ -1,0 +1,220 @@
+﻿@model EmployeeManagementSystem.Models.Attendance
+
+<div class="attendance-form-container">
+
+    <div class="attendance-form-card">
+
+        <div class="form-header">
+
+            <h1>Add Attendance</h1>
+
+            <p>
+                Create employee attendance record
+            </p>
+
+        </div>
+
+        <form asp-action="Create"
+              method="post">
+
+            <!-- EMPLOYEE NAME -->
+
+            <div class="form-group">
+
+                <label>Employee Name</label>
+
+                <select asp-for="EmployeeName"
+                        class="form-input">
+
+                    <option value="">
+                        Select Employee
+                    </option>
+
+                    @foreach (var emp in ViewBag.EmployeeList)
+                    {
+                        <option value="@emp.Name">
+                            @emp.Name
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label>Date</label>
+
+                <input asp-for="Date"
+                       type="date"
+                       class="form-input" />
+
+            </div>
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+                <label>Status</label>
+
+                <select asp-for="Status"
+                        class="form-input">
+
+                    <option value="">Select Status</option>
+
+                    <option value="Present">Present</option>
+
+                    <option value="Absent">Absent</option>
+
+                    <option value="Late">Late</option>
+
+                </select>
+
+            </div>
+
+            <!-- CHECK IN -->
+
+            <div class="form-group">
+
+                <label>Check In</label>
+
+                <input asp-for="CheckIn"
+                       class="form-input"
+                       placeholder="9:00 AM" />
+
+            </div>
+
+            <!-- CHECK OUT -->
+
+            <div class="form-group">
+
+                <label>Check Out</label>
+
+                <input asp-for="CheckOut"
+                       class="form-input"
+                       placeholder="6:00 PM" />
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="button-group">
+
+                <button type="submit"
+                        class="save-btn">
+
+                    Save Attendance
+
+                </button>
+
+                <a asp-action="Index"
+                   class="back-btn">
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+    .attendance-form-container {
+        padding: 35px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .attendance-form-card {
+        width: 700px;
+        background: white;
+        border-radius: 28px;
+        padding: 35px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .form-header {
+        margin-bottom: 30px;
+    }
+
+        .form-header h1 {
+            font-size: 38px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+    .form-input {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+        .form-input:focus {
+            border-color: #6366f1;
+        }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .save-btn {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 14px 22px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .save-btn:hover {
+            background: #4f46e5;
+        }
+
+    .back-btn {
+        background: #e2e8f0;
+        color: #0f172a;
+        padding: 14px 22px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+</style>

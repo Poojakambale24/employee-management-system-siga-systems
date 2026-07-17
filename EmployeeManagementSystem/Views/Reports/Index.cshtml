@@ -1,0 +1,383 @@
+﻿@model List<EmployeeManagementSystem.Models.Employee>
+
+<div class="reports-container">
+
+    <div class="reports-header">
+
+        <h1>Reports Dashboard</h1>
+
+        <p>Employee analytics and organization reports</p>
+
+    </div>
+
+    <!-- REPORT CARDS -->
+
+    <div class="report-cards">
+
+        <div class="report-card">
+            <h3>Total Employees</h3>
+            <h1>@ViewBag.TotalEmployees</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Active Employees</h3>
+            <h1>@ViewBag.ActiveEmployees</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Inactive Employees</h3>
+            <h1>@ViewBag.InactiveEmployees</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Departments</h3>
+            <h1>@ViewBag.Departments</h1>
+        </div>
+
+    </div>
+
+    <!-- CHART SECTION -->
+
+    <div class="charts-section">
+
+        <div class="chart-box">
+
+            <div class="chart-header">
+
+                <h2>Department Overview</h2>
+
+            </div>
+
+            <canvas id="departmentChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- EMPLOYEE TABLE -->
+
+    <div class="employees-table">
+
+        <div class="table-header">
+
+            <h2>Employees Report</h2>
+
+            <a href="#"
+               class="export-btn">
+
+                Export PDF
+
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var employee in Model)
+                {
+                    <tr>
+
+                        <td>
+
+                            @if (!string.IsNullOrEmpty(employee.ImagePath))
+                            {
+                                <img src="@employee.ImagePath"
+                                     class="employee-image" />
+                            }
+                            else
+                            {
+                                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                                     class="employee-image" />
+                            }
+
+                        </td>
+
+                        <td>@employee.Name</td>
+
+                        <td>@employee.Email</td>
+
+                        <td>@employee.Department</td>
+
+                        <td>
+
+                            @if (employee.IsActive)
+                            {
+                                <span class="active-badge">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="inactive-badge">
+                                    Inactive
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const ctx = document.getElementById('departmentChart');
+
+    new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+    labels: ['Software', 'HR', 'AI'],
+
+    datasets: [{
+
+    label: 'Employees',
+
+    data: [3, 1, 2],
+
+    backgroundColor: [
+
+    '#6366f1',
+    '#8b5cf6',
+    '#a855f7'
+
+    ],
+
+    borderRadius: 10,
+
+    barThickness: 60
+
+    }]
+
+    },
+
+    options: {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    plugins: {
+
+    legend: {
+    display: false
+    }
+
+    },
+
+    scales: {
+
+    y: {
+
+    beginAtZero: true,
+
+    ticks: {
+
+    stepSize: 1
+
+    },
+
+    grid: {
+
+    color: '#e2e8f0'
+
+    }
+
+    },
+
+    x: {
+
+    grid: {
+
+    display: false
+
+    }
+
+    }
+
+    }
+
+    }
+
+    });
+
+</script>
+
+<style>
+
+    .reports-container {
+    padding: 25px;
+    }
+
+    .reports-header {
+    margin-bottom: 25px;
+    }
+
+    .reports-header h1 {
+    font-size: 36px;
+    color: #0f172a;
+    margin-bottom: 8px;
+    }
+
+    .reports-header p {
+    color: #64748b;
+    font-size: 15px;
+    }
+
+    /* REPORT CARDS */
+
+    .report-cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+    }
+
+    .report-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .report-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+    }
+
+    .report-card h1 {
+    font-size: 34px;
+    color: #0f172a;
+    }
+
+    /* CHART */
+
+    .charts-section {
+    margin-bottom: 25px;
+    }
+
+    .chart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    height: 320px;
+    }
+
+    .chart-header {
+    margin-bottom: 20px;
+    }
+
+    .chart-header h2 {
+    color: #0f172a;
+    font-size: 24px;
+    }
+
+    #departmentChart {
+    width: 100% !important;
+    height: 220px !important;
+    }
+
+    /* TABLE */
+
+    .employees-table {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    }
+
+    .table-header h2 {
+    color: #0f172a;
+    font-size: 24px;
+    }
+
+    .export-btn {
+    background: #6366f1;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    }
+
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    }
+
+    th {
+    text-align: left;
+    padding: 16px 0;
+    color: #64748b;
+    font-size: 14px;
+    }
+
+    td {
+    padding: 18px 0;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #0f172a;
+    }
+
+    .employee-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    }
+
+    .active-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    }
+
+    .inactive-badge {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    }
+
+   
+</style>

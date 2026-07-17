@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - EMS</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            body {
+                background: #f1f5f9;
+                overflow-x: hidden;
+            }
+
+            .main-layout {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            /* SIDEBAR */
+
+            .sidebar {
+                width: 230px;
+                background: white;
+                padding: 20px;
+                position: fixed;
+                height: 100vh;
+                overflow-y: auto;
+                border-right: 1px solid #e5e7eb;
+            }
+
+            .logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 35px;
+            }
+
+            .logo-box {
+                width: 45px;
+                height: 45px;
+                background: #6366f1;
+                border-radius: 14px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+                .logo-box i {
+                    color: white;
+                    font-size: 18px;
+                }
+
+            .logo h1 {
+                color: #6366f1;
+                font-size: 30px;
+                font-weight: 700;
+            }
+
+            .menu {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+                .menu a {
+                    text-decoration: none;
+                    color: #334155;
+                    padding: 14px 16px;
+                    border-radius: 14px;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    transition: 0.3s;
+                    font-weight: 500;
+                }
+
+                    .menu a:hover {
+                        background: #eef2ff;
+                        color: #6366f1;
+                    }
+
+                    .menu a i {
+                        font-size: 18px;
+                    }
+
+            /* MAIN CONTENT */
+
+            .main-content {
+                margin-left: 230px;
+                width: calc(100% - 230px);
+                padding: 20px;
+            }
+
+            /* TOPBAR */
+
+            .topbar {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 25px;
+                flex-wrap: wrap;
+            }
+
+            .top-search-form {
+                width: 300px;
+            }
+
+            .top-search-input {
+                width: 100%;
+                height: 42px;
+                border: 1px solid #dbe2ea;
+                border-radius: 14px;
+                padding: 0 15px;
+                outline: none;
+                background: white;
+            }
+
+            .top-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: white;
+                border: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+            }
+
+            .notification-dot {
+                width: 8px;
+                height: 8px;
+                background: red;
+                border-radius: 50%;
+                position: absolute;
+                top: 15px;
+                right: 15px;
+            }
+
+            .profile-card {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: white;
+                border-radius: 14px;
+                padding: 6px 12px;
+                border: 1px solid #e5e7eb;
+            }
+
+                .profile-card img {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                }
+
+            .profile-info h4 {
+                font-size: 10px;
+            }
+
+            .profile-info p {
+                font-size: 10px;
+                color: gray;
+            }
+
+            /* DARK MODE */
+
+            #theme-toggle {
+                border: none;
+                background: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                cursor: pointer;
+                font-size: 18px;
+            }
+
+            .dark-mode {
+                background: #0f172a !important;
+                color: white !important;
+            }
+
+                .dark-mode .sidebar,
+                .dark-mode .profile-card,
+                .dark-mode .top-icon,
+                .dark-mode .top-search-input,
+                .dark-mode #theme-toggle {
+                    background: #1e293b !important;
+                    color: white !important;
+                }
+
+                .dark-mode table,
+                .dark-mode td,
+                .dark-mode th,
+                .dark-mode h1,
+                .dark-mode h2,
+                .dark-mode h3,
+                .dark-mode h4,
+                .dark-mode p,
+                .dark-mode span {
+                    color: white !important;
+                }
+
+            /* TOAST */
+
+            #toast-message {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #22c55e;
+                color: white;
+                padding: 14px 20px;
+                border-radius: 12px;
+                z-index: 9999;
+            }
+
+            /* MOBILE RESPONSIVE */
+
+            @@media (max-width: 768px) {
+
+                .main-layout {
+                    flex-direction: column;
+                }
+
+                .sidebar {
+                    position: relative;
+                    width: 100%;
+                    height: auto;
+                }
+
+                .main-content {
+                    margin-left: 0;
+                    width: 100%;
+                    padding: 15px;
+                }
+
+                .topbar {
+                    justify-content: center;
+                }
+
+                .top-search-form {
+                    width: 100%;
+                }
+
+                .profile-card {
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .menu a {
+                    width: 100%;
+                }
+
+                .table-container {
+                    overflow-x: auto;
+                }
+
+                table {
+                    min-width: 700px;
+                }
+            }
+
+    </style>
+
+</head>
+
+<body id="body">
+
+    <div class="main-layout">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h1>EMS</h1>
+
+            </div>
+
+            <div class="menu">
+
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a asp-controller="Employees" asp-action="Index">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Employees</span>
+                </a>
+
+                <a asp-controller="Department" asp-action="Index">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Departments</span>
+                </a>
+
+                <a asp-controller="Attendance" asp-action="Index">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a asp-controller="Reports" asp-action="Index">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports</span>
+                </a>
+
+                @* <a href="#">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a> *@
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="nav-link">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Logout</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <form asp-controller="Employees"
+                      asp-action="Index"
+                      method="get"
+                      class="top-search-form">
+
+                    <input type="text"
+                           name="searchString"
+                           placeholder="Search employees..."
+                           class="top-search-input" />
+
+                </form>
+
+                <div class="top-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+
+                <div class="top-icon">
+
+                    <div class="notification-dot"></div>
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </div>
+
+                <button id="theme-toggle">
+                    🌙
+                </button>
+
+                <div class="profile-card">
+                    <img src="/images/Admin.jpg" class="profile-img" />
+
+                    <div class="profile-info">
+                        <h4>Hr Manager</h4>
+                        <p>Admin</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div id="toast-message">
+                    @TempData["Success"]
+                </div>
+            }
+
+            @RenderBody()
+
+        </div>
+
+    </div>
+
+    <script>
+
+            setTimeout(() => {
+
+                let toast =
+                    document.getElementById("toast-message");
+
+                if (toast) {
+                    toast.style.display = "none";
+                }
+
+            }, 3000);
+
+    </script>
+
+    <script>
+
+            const toggleBtn =
+                document.getElementById("theme-toggle");
+
+            const body =
+                document.getElementById("body");
+
+            toggleBtn.addEventListener("click", () => {
+
+                body.classList.toggle("dark-mode");
+
+            });
+
+    </script>
+
+</body>
+
+</html>
